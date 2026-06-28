@@ -201,7 +201,7 @@ The install is a single command. It pulls all dependencies and launches an inter
 
 ```bash
 # Run the Hermes installer
-curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/install.sh | bash
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 ```
 
 #### Windows (via WSL2)
