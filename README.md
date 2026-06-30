@@ -11,7 +11,7 @@
 
 ## 📺 Watch the Full Video
 
-[![Watch on YouTube](https://img.shields.io/badge/▶_Watch_on_YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/VIDEO_ID_HERE)
+[![Watch on YouTube](https://img.shields.io/badge/▶_Watch_on_YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=HvmCeSRMVVY)
 
 For Hermes Agent local setup guide (Windows WSL2 + Gemma 4): [Watch Here](https://youtu.be/iqK90CGxdjk)
 
