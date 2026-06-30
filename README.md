@@ -1,4 +1,4 @@
-# Hermes Agent + Claude Code — Loop Engineering Setup
+# 🔁 Hermes Agent + Claude Code — Loop Engineering Setup
 
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Mac%20%7C%20Linux-blue?style=for-the-badge)
@@ -11,7 +11,9 @@
 
 ## 📺 Watch the Full Video
 
-[![Watch on YouTube](https://img.shields.io/badge/▶_Watch_on_YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@NetworkCoder)
+[![Watch on YouTube](https://img.shields.io/badge/▶_Watch_on_YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/VIDEO_ID_HERE)
+
+For Hermes Agent local setup guide (Windows WSL2 + Gemma 4): [Watch Here](https://youtu.be/iqK90CGxdjk)
 
 ---
 
@@ -201,7 +203,7 @@ The install is a single command. It pulls all dependencies and launches an inter
 
 ```bash
 # Run the Hermes installer
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/install.sh | bash
 ```
 
 #### Windows (via WSL2)
@@ -752,16 +754,77 @@ rm -f ~/.claude/mcp.json
 
 ---
 
-## 🔗 Resources
+## 🧪 Prompts Used in the Video
 
-| Resource | Link |
-|----------|------|
-| Hermes Agent (Nous Research) | [github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) |
-| Nous Research | [nousresearch.com](https://nousresearch.com) |
-| Claude Code Docs | [docs.anthropic.com/claude-code](https://docs.anthropic.com/en/docs/claude-code) |
-| MCP Specification | [modelcontextprotocol.io](https://modelcontextprotocol.io) |
-| Hermes Skill Hub | Accessible via `hermes dashboard` → Skills → Browse Hub |
-| AIABS Pro Community | Setup guides, AI Slop Detector skill, and more |
+### Build the project
+```
+Create a simple Flask REST API project in ~/hermes-loop-test/.
+The app.py should have 3 endpoints:
+1. GET /health - returns {"status": "ok"}
+2. GET /tasks - returns a hardcoded list of 5 tasks with id, title, status, priority fields
+3. GET /tasks/<id> - returns single task by id, 404 if not found
+Also create test_app.py with pytest tests for all 3 endpoints, and a requirements.txt.
+Make sure all tests pass before you're done.
+```
+
+### Break it (Bug 1 — field name mismatch)
+```
+In ~/hermes-loop-test/app.py, rename the "title" field to "name" and
+the "status" field to "state" in the TASKS list. Do NOT update the tests.
+```
+
+### Fix + create skill (one prompt)
+```
+The tests are failing because app.py has bugs. Fix app.py (not the tests)
+so that all 8 tests pass. After each fix, run the tests again. Keep fixing
+until all tests pass. Create a skill from this workflow so you can do this
+automatically next time.
+```
+
+### Break it (Bug 2 — missing endpoint)
+```
+In ~/hermes-loop-test/app.py, delete the entire /tasks/<int:task_id>
+endpoint function. Do NOT update the tests.
+```
+
+### Connect Claude Code to Hermes MCP
+```bash
+# Terminal 1 — Start Hermes MCP server
+hermes mcp serve
+
+# Terminal 2 — Register Hermes as MCP tool provider
+claude mcp add hermes -- hermes mcp serve
+
+# Terminal 2 — Launch Claude Code
+claude
+```
+
+### Break from Claude Code + delegate to fix
+```
+In app.py, change the /health endpoint to return {"status": "broken"}.
+Also delete the /tasks/<int:task_id> endpoint entirely. Do NOT update tests.
+```
+Then in Hermes:
+```
+The tests in ~/hermes-loop-test are failing. Delegate to Claude Code
+to fix app.py until all tests pass. Do not modify the tests.
+```
+
+---
+
+## 📊 Lab Results
+
+| Metric | Value |
+|--------|-------|
+| **Model (orchestrator)** | Nemotron 3 Super 120B (NVIDIA NIM free tier) |
+| **Model (builder)** | Claude Sonnet 4.6 (via Claude Code Pro subscription) |
+| **Orchestrator cost** | $0 |
+| **Context used** | 66.6K / 262.1K tokens (25%) |
+| **Bugs fixed** | 4 (field rename, missing endpoint, bad health, delegation fix) |
+| **Skills created** | 1 (auto-fixer — self-evolved across 4 bug fixes) |
+| **Skill self-improvements** | 3 (patched SKILL.md and fix_tests.py automatically) |
+| **MCP tools registered** | 10 (channels, conversations, messages, events, permissions) |
+| **Total session time** | ~2.5 hours (including setup and experimentation) |
 
 ---
 
@@ -770,9 +833,19 @@ rm -f ~/.claude/mcp.json
 [![YouTube](https://img.shields.io/badge/YouTube-NetworkCoder-red?style=for-the-badge&logo=youtube)](https://www.youtube.com/@NetworkCoder)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-black?style=for-the-badge&logo=github)](https://github.com/network-tocoder)
 
+| Resource | Link |
+|----------|------|
+| Hermes Agent (Nous Research) | [github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) |
+| Hermes Agent Setup Portal | [hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com) |
+| Hermes Local Setup Video (Windows) | [youtu.be/iqK90CGxdjk](https://youtu.be/iqK90CGxdjk) |
+| Claude Code Docs | [docs.anthropic.com/claude-code](https://docs.anthropic.com/en/docs/claude-code) |
+| MCP Specification | [modelcontextprotocol.io](https://modelcontextprotocol.io) |
+| NVIDIA NIM (free tier) | [build.nvidia.com](https://build.nvidia.com) |
+| Hermes Skill Hub | Accessible via `hermes dashboard` → Skills → Browse Hub |
+
 ---
 
 <p align="center">
-  <strong>One Always-On Agent. Self-Evolving Skills. Autonomous Loops.</strong><br/>
-  <em>Hermes orchestrates. Claude Code builds. You define the goal — the agents handle the rest.</em>
+  <strong>Define the goal. Define what done looks like. Let the agent iterate.</strong><br/>
+  <em>Hermes orchestrates. Claude Code builds. The skill evolves.</em>
 </p>
